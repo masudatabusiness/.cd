@@ -1,0 +1,2859 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Masu Data Business - Collecte et Analyse de Données</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #2A5B8C;
+            --secondary: #6C63FF;
+            --accent: #00B894;
+            --dark: #1A1A2E;
+            --light: #F8F9FA;
+            --footer-bg: #162447;
+            --text: #333333;
+            --text-light: #666666;
+            --white: #FFFFFF;
+            --shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            --transition: all 0.3s ease;
+            
+            /* Mode clair par défaut */
+            --bg-color: #F8F9FA;
+            --card-bg: #FFFFFF;
+            --text-color: #333333;
+            --header-bg: #FFFFFF;
+            --input-bg: #FFFFFF;
+            --border-color: #ddd;
+        }
+        
+        /* Mode sombre */
+        .dark-mode {
+            --bg-color: #121212;
+            --card-bg: #1E1E1E;
+            --text-color: #E0E0E0;
+            --header-bg: #1E1E1E;
+            --dark: #F0F0F0;
+            --light: #2D2D2D;
+            --footer-bg: #0D0D0D;
+            --text: #E0E0E0;
+            --text-light: #AAAAAA;
+            --white: #1E1E1E;
+            --input-bg: #2D2D2D;
+            --border-color: #444;
+            --shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: var(--bg-color);
+            transition: var(--transition);
+        }
+        
+        h1, h2, h3, h4, h5 {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            line-height: 1.3;
+            color: var(--dark);
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header et Navigation */
+        header {
+            background-color: var(--header-bg);
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            transition: var(--transition);
+        }
+        
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+        }
+        
+        .logo-icon {
+            color: var(--secondary);
+            font-size: 28px;
+        }
+        
+        .logo-text {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+            font-size: 24px;
+            color: var(--primary);
+        }
+        
+        .logo-text span {
+            color: var(--secondary);
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+        
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            transition: var(--transition);
+            padding: 5px 0;
+            position: relative;
+        }
+        
+        .nav-links a:hover {
+            color: var(--secondary);
+        }
+        
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--secondary);
+            transition: var(--transition);
+        }
+        
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+        
+        .header-controls {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .auth-buttons {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .btn {
+            padding: 10px 25px;
+            border-radius: 5px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: var(--transition);
+            border: none;
+            font-family: 'Inter', sans-serif;
+            font-size: 16px;
+        }
+        
+        .btn-login {
+            background-color: transparent;
+            color: var(--primary);
+            border: 1px solid var(--primary);
+        }
+        
+        .btn-login:hover {
+            background-color: rgba(42, 91, 140, 0.1);
+        }
+        
+        .btn-signup {
+            background-color: var(--secondary);
+            color: var(--white);
+        }
+        
+        .btn-signup:hover {
+            background-color: #5a52e0;
+            transform: translateY(-3px);
+        }
+        
+        /* Bouton mode sombre */
+        .theme-toggle {
+            background: none;
+            border: none;
+            font-size: 20px;
+            color: var(--dark);
+            cursor: pointer;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+        }
+        
+        .theme-toggle:hover {
+            background-color: rgba(108, 99, 255, 0.1);
+        }
+        
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 24px;
+            color: var(--primary);
+            cursor: pointer;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+        }
+        
+        .mobile-menu-btn:hover {
+            background-color: rgba(108, 99, 255, 0.1);
+        }
+        
+        /* Section Hero */
+        .hero {
+            padding: 100px 0;
+            background: linear-gradient(135deg, var(--light) 0%, #c3cfe2 100%);
+        }
+        
+        .hero-content {
+            display: flex;
+            align-items: center;
+            gap: 50px;
+        }
+        
+        .hero-text {
+            flex: 1;
+        }
+        
+        .hero-title {
+            font-size: 48px;
+            margin-bottom: 20px;
+            color: var(--dark);
+        }
+        
+        .hero-title span {
+            color: var(--secondary);
+        }
+        
+        .hero-description {
+            font-size: 18px;
+            color: var(--text-light);
+            margin-bottom: 30px;
+        }
+        
+        .hero-image {
+            flex: 1;
+            text-align: center;
+        }
+        
+        .hero-image img {
+            max-width: 100%;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+        }
+        
+        .btn-primary {
+            background-color: var(--primary);
+            color: var(--white);
+            padding: 12px 30px;
+            font-size: 18px;
+        }
+        
+        .btn-primary:hover {
+            background-color: #1f4a75;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        /* Section Services */
+        .section {
+            padding: 80px 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            font-size: 36px;
+            margin-bottom: 50px;
+        }
+        
+        .section-title span {
+            color: var(--secondary);
+        }
+        
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .service-card {
+            background-color: var(--card-bg);
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+        
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .service-icon {
+            font-size: 40px;
+            color: var(--secondary);
+            margin-bottom: 20px;
+        }
+        
+        .service-title {
+            font-size: 22px;
+            margin-bottom: 15px;
+        }
+        
+        /* Menu déroulant des services */
+        .services-dropdown {
+            position: relative;
+        }
+        
+        .services-menu {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background-color: var(--card-bg);
+            min-width: 320px;
+            box-shadow: var(--shadow);
+            border-radius: 8px;
+            padding: 15px 0;
+            display: none;
+            z-index: 100;
+            transition: var(--transition);
+            border: 1px solid var(--border-color);
+        }
+        
+        .services-dropdown:hover .services-menu {
+            display: block;
+        }
+        
+        .services-menu a {
+            display: block;
+            padding: 12px 25px;
+            color: var(--text-color);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+        
+        .services-menu a:hover {
+            background-color: rgba(108, 99, 255, 0.1);
+            color: var(--secondary);
+            padding-left: 30px;
+        }
+        
+        /* Menu mobile */
+        .mobile-menu {
+            position: fixed;
+            top: 0;
+            right: -100%;
+            width: 300px;
+            height: 100vh;
+            background-color: var(--card-bg);
+            box-shadow: -5px 0 15px rgba(0, 0, 0, 0.1);
+            z-index: 2000;
+            transition: var(--transition);
+            padding: 80px 30px 30px;
+            overflow-y: auto;
+        }
+        
+        .mobile-menu.active {
+            right: 0;
+        }
+        
+        .mobile-menu-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 1999;
+            display: none;
+        }
+        
+        .mobile-menu-overlay.active {
+            display: block;
+        }
+        
+        .close-mobile-menu {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: none;
+            border: none;
+            font-size: 24px;
+            color: var(--text-color);
+            cursor: pointer;
+        }
+        
+        .mobile-nav-links {
+            list-style: none;
+            margin-bottom: 30px;
+        }
+        
+        .mobile-nav-links li {
+            margin-bottom: 15px;
+        }
+        
+        .mobile-nav-links a {
+            display: block;
+            padding: 12px 0;
+            color: var(--text-color);
+            text-decoration: none;
+            font-weight: 500;
+            border-bottom: 1px solid var(--border-color);
+            transition: var(--transition);
+        }
+        
+        .mobile-nav-links a:hover {
+            color: var(--secondary);
+            padding-left: 10px;
+        }
+        
+        .mobile-services-submenu {
+            list-style: none;
+            padding-left: 20px;
+            margin-top: 10px;
+            display: none;
+        }
+        
+        .mobile-services-submenu.active {
+            display: block;
+        }
+        
+        .mobile-services-submenu li {
+            margin-bottom: 10px;
+        }
+        
+        .mobile-services-submenu a {
+            font-size: 14px;
+            border-bottom: none;
+            color: var(--text-light);
+        }
+        
+        .mobile-services-submenu a:hover {
+            color: var(--secondary);
+        }
+        
+        .toggle-submenu {
+            float: right;
+            background: none;
+            border: none;
+            color: var(--text-light);
+            cursor: pointer;
+        }
+        
+        /* Notification de bienvenue */
+        .welcome-notification {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background-color: var(--card-bg);
+            color: var(--text-color);
+            padding: 15px 20px;
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            max-width: 400px;
+            transform: translateX(120%);
+            transition: transform 0.5s ease;
+            border-left: 4px solid var(--accent);
+        }
+        
+        .welcome-notification.show {
+            transform: translateX(0);
+        }
+        
+        .notification-icon {
+            font-size: 24px;
+            color: var(--accent);
+        }
+        
+        .close-notification {
+            background: none;
+            border: none;
+            color: var(--text-light);
+            cursor: pointer;
+            font-size: 18px;
+            margin-left: auto;
+        }
+        
+        /* Formulaire de contact */
+        .contact-section {
+            background-color: var(--card-bg);
+            border-radius: 10px;
+            padding: 50px;
+            box-shadow: var(--shadow);
+            margin-top: 30px;
+            transition: var(--transition);
+        }
+        
+        .contact-form {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+        }
+        
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .form-group.full-width {
+            grid-column: 1 / -1;
+        }
+        
+        .form-label {
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: var(--dark);
+        }
+        
+        .form-input, .form-textarea, .form-select {
+            padding: 15px;
+            border: 1px solid var(--border-color);
+            border-radius: 5px;
+            font-family: 'Inter', sans-serif;
+            font-size: 16px;
+            transition: var(--transition);
+            background-color: var(--input-bg);
+            color: var(--text-color);
+        }
+        
+        .form-input:focus, .form-textarea:focus, .form-select:focus {
+            outline: none;
+            border-color: var(--secondary);
+            box-shadow: 0 0 0 3px rgba(108, 99, 255, 0.1);
+        }
+        
+        .form-textarea {
+            min-height: 150px;
+            resize: vertical;
+        }
+        
+        /* Section paiement */
+        .payment-section {
+            background-color: var(--card-bg);
+            border-radius: 10px;
+            padding: 40px;
+            box-shadow: var(--shadow);
+            margin-top: 30px;
+            transition: var(--transition);
+        }
+        
+        .payment-options {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .payment-option {
+            flex: 1;
+            min-width: 200px;
+            background-color: var(--light);
+            border-radius: 8px;
+            padding: 20px;
+            text-align: center;
+            transition: var(--transition);
+            border: 2px solid transparent;
+        }
+        
+        .payment-option:hover {
+            border-color: var(--secondary);
+            transform: translateY(-5px);
+        }
+        
+        .payment-option input[type="radio"] {
+            margin-top: 15px;
+        }
+        
+        .payment-option label {
+            margin-left: 5px;
+            color: var(--text-color);
+            cursor: pointer;
+        }
+        
+        .payment-icon {
+            font-size: 40px;
+            margin-bottom: 15px;
+        }
+        
+        .airtel-icon {
+            color: #E30000;
+        }
+        
+        .crypto-icon {
+            color: #3CC8C8;
+        }
+        
+        .payment-number {
+            background-color: rgba(0, 184, 148, 0.1);
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 15px;
+            font-weight: bold;
+            color: var(--accent);
+            display: none;
+        }
+        
+        .crypto-instructions {
+            background-color: rgba(60, 200, 200, 0.1);
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 15px;
+            display: none;
+        }
+        
+        .crypto-instructions a {
+            color: var(--accent);
+            text-decoration: none;
+            font-weight: bold;
+        }
+        
+        .crypto-instructions a:hover {
+            text-decoration: underline;
+        }
+        
+        /* Section équipe */
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+        
+        .team-card {
+            background-color: var(--card-bg);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+        
+        .team-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .team-img {
+            height: 250px;
+            background-color: var(--light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 80px;
+            color: var(--primary);
+        }
+        
+        .team-info {
+            padding: 25px;
+        }
+        
+        .team-name {
+            font-size: 22px;
+            margin-bottom: 5px;
+        }
+        
+        .team-role {
+            color: var(--secondary);
+            font-weight: 500;
+            margin-bottom: 15px;
+        }
+        
+        /* Section vision et expérience */
+        .vision-content, .experience-content {
+            background-color: var(--card-bg);
+            border-radius: 10px;
+            padding: 40px;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--footer-bg);
+            color: var(--white);
+            padding: 60px 0 20px;
+            transition: var(--transition);
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        
+        .footer-logo {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+            font-size: 24px;
+            color: var(--white);
+            margin-bottom: 20px;
+        }
+        
+        .footer-logo span {
+            color: var(--accent);
+        }
+        
+        .footer-description {
+            color: #bbbbbb;
+            margin-bottom: 20px;
+        }
+        
+        .footer-title {
+            font-size: 20px;
+            margin-bottom: 25px;
+            color: var(--white);
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+        
+        .footer-links a {
+            color: #bbbbbb;
+            text-decoration: none;
+            transition: var(--transition);
+            cursor: pointer;
+        }
+        
+        .footer-links a:hover {
+            color: var(--accent);
+            padding-left: 5px;
+        }
+        
+        .contact-info {
+            color: #bbbbbb;
+        }
+        
+        .contact-info div {
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .social-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+        
+        .social-icon:hover {
+            background-color: var(--accent);
+            transform: translateY(-3px);
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #bbbbbb;
+            font-size: 14px;
+        }
+        
+        /* Modal de connexion */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .modal-content {
+            background-color: var(--card-bg);
+            border-radius: 10px;
+            width: 90%;
+            max-width: 500px;
+            padding: 40px;
+            position: relative;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+        }
+        
+        .close-modal {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            font-size: 24px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: var(--text-light);
+        }
+        
+        .modal-title {
+            margin-bottom: 30px;
+            text-align: center;
+            color: var(--primary);
+        }
+        
+        /* Page Services Détail */
+        .service-detail {
+            background-color: var(--card-bg);
+            border-radius: 10px;
+            padding: 40px;
+            box-shadow: var(--shadow);
+            margin-top: 30px;
+        }
+        
+        .service-steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+        
+        .service-step {
+            background-color: var(--light);
+            padding: 25px;
+            border-radius: 8px;
+            border-left: 4px solid var(--secondary);
+        }
+        
+        .step-number {
+            display: inline-block;
+            width: 30px;
+            height: 30px;
+            background-color: var(--secondary);
+            color: white;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 30px;
+            margin-right: 10px;
+            font-weight: bold;
+        }
+        
+        /* Tableau pour afficher les soumissions */
+        .submissions-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 30px;
+            background-color: var(--card-bg);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+        
+        .submissions-table th, .submissions-table td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid var(--border-color);
+        }
+        
+        .submissions-table th {
+            background-color: var(--light);
+            color: var(--primary);
+            font-weight: 600;
+        }
+        
+        .submissions-table tr:hover {
+            background-color: rgba(108, 99, 255, 0.05);
+        }
+        
+        /* Zone admin */
+        .admin-panel {
+            background-color: var(--card-bg);
+            border-radius: 10px;
+            padding: 40px;
+            box-shadow: var(--shadow);
+            margin-top: 30px;
+        }
+        
+        .admin-actions {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+        
+        .admin-btn {
+            padding: 10px 20px;
+            background-color: var(--light);
+            color: var(--text-color);
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .admin-btn:hover {
+            background-color: var(--secondary);
+            color: white;
+        }
+        
+        /* Message de confirmation */
+        .confirmation-message {
+            background-color: rgba(0, 184, 148, 0.1);
+            border-left: 4px solid var(--accent);
+            padding: 20px;
+            border-radius: 5px;
+            margin-top: 20px;
+            display: none;
+        }
+        
+        .learn-more-btn {
+            background-color: transparent;
+            color: var(--secondary);
+            border: 1px solid var(--secondary);
+            padding: 8px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 15px;
+            transition: var(--transition);
+        }
+        
+        .learn-more-btn:hover {
+            background-color: rgba(108, 99, 255, 0.1);
+        }
+        
+        /* Plateformes de collecte */
+        .platforms-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+        
+        .platform-card {
+            background-color: var(--light);
+            border-radius: 8px;
+            padding: 20px;
+            text-align: center;
+            transition: var(--transition);
+            border: 1px solid var(--border-color);
+        }
+        
+        .platform-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--secondary);
+        }
+        
+        .platform-icon {
+            font-size: 40px;
+            margin-bottom: 15px;
+            color: var(--primary);
+        }
+        
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .hero-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .hero-title {
+                font-size: 40px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .nav-links, .auth-buttons {
+                display: none;
+            }
+            
+            .mobile-menu-btn {
+                display: flex;
+            }
+            
+            .header-controls {
+                gap: 10px;
+            }
+            
+            .services-menu {
+                min-width: 280px;
+            }
+            
+            .welcome-notification {
+                max-width: 300px;
+                right: 10px;
+                bottom: 10px;
+            }
+            
+            .contact-form {
+                grid-template-columns: 1fr;
+            }
+            
+            .hero-title {
+                font-size: 32px;
+            }
+            
+            .section-title {
+                font-size: 28px;
+            }
+            
+            .contact-section, .payment-section, .vision-content, .experience-content, .service-detail, .admin-panel {
+                padding: 30px 20px;
+            }
+            
+            .payment-options {
+                flex-direction: column;
+            }
+            
+            .admin-actions {
+                flex-direction: column;
+            }
+            
+            .submissions-table {
+                display: block;
+                overflow-x: auto;
+            }
+            
+            .platforms-grid {
+                grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            }
+        }
+        
+        /* Pour les écrans entre 769px et 1024px */
+        @media (min-width: 769px) and (max-width: 1024px) {
+            .nav-links {
+                gap: 20px;
+            }
+            
+            .btn {
+                padding: 10px 15px;
+                font-size: 14px;
+            }
+            
+            .logo-text {
+                font-size: 22px;
+            }
+        }
+        
+        /* Pour les très petits écrans */
+        @media (max-width: 480px) {
+            .logo-text {
+                font-size: 20px;
+            }
+            
+            .theme-toggle {
+                width: 35px;
+                height: 35px;
+            }
+            
+            .header-controls {
+                gap: 8px;
+            }
+            
+            .auth-buttons {
+                display: none;
+            }
+        }
+        
+        /* Animation pour les cartes */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .fade-in-up {
+            animation: fadeInUp 0.6s ease forwards;
+        }
+        
+        /* Page active */
+        .active-page {
+            color: var(--secondary) !important;
+        }
+        
+        .active-page::after {
+            width: 100% !important;
+        }
+        
+        /* Pages cachées */
+        .page {
+            display: none;
+        }
+        
+        .active {
+            display: block;
+        }
+        
+        /* Liens "En savoir plus" */
+        .service-link {
+            color: var(--secondary);
+            text-decoration: none;
+            font-weight: 500;
+            display: inline-block;
+            margin-top: 15px;
+            transition: var(--transition);
+        }
+        
+        .service-link:hover {
+            color: var(--primary);
+            transform: translateX(5px);
+        }
+        
+        /* Section de contenu détaillé */
+        .detail-content {
+            margin-top: 30px;
+            padding: 25px;
+            background-color: var(--light);
+            border-radius: 8px;
+            border-left: 4px solid var(--accent);
+        }
+        
+        .detail-content h4 {
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+        
+        .detail-content ul {
+            padding-left: 20px;
+            margin-bottom: 15px;
+        }
+        
+        .detail-content li {
+            margin-bottom: 8px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Notification de bienvenue -->
+    <div class="welcome-notification" id="welcomeNotification">
+        <div class="notification-icon">
+            <i class="fas fa-hand-wave"></i>
+        </div>
+        <div>
+            <p><strong>Bienvenue sur Masu Data Business !</strong></p>
+            <p style="font-size: 14px; margin-top: 5px;">Découvrez nos services de collecte et analyse de données.</p>
+        </div>
+        <button class="close-notification" id="closeNotification">
+            <i class="fas fa-times"></i>
+        </button>
+    </div>
+
+    <!-- Header et Navigation -->
+    <header>
+        <div class="container">
+            <nav class="navbar">
+                <a href="#accueil" class="logo">
+                    <div class="logo-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <div class="logo-text">Masu<span>Data</span></div>
+                </a>
+                
+                <ul class="nav-links">
+                    <li><a href="#accueil" class="active-page">Accueil</a></li>
+                    <li class="services-dropdown">
+                        <a href="#services">Services <i class="fas fa-chevron-down"></i></a>
+                        <div class="services-menu">
+                            <a href="#service-forms"><i class="fas fa-edit"></i> Conception de Formulaires</a>
+                            <a href="#service-systems"><i class="fas fa-cogs"></i> Systèmes Autonomes</a>
+                            <a href="#service-platforms"><i class="fas fa-layer-group"></i> Plateformes de Collecte</a>
+                            <a href="#service-cleaning"><i class="fas fa-broom"></i> Nettoyage de Données</a>
+                            <a href="#service-dashboard"><i class="fas fa-chart-bar"></i> Tableaux de Bord</a>
+                            <a href="#service-stats"><i class="fas fa-chart-line"></i> Analyse Statistique</a>
+                            <a href="#service-training"><i class="fas fa-graduation-cap"></i> Formation & Support</a>
+                        </div>
+                    </li>
+                    <li><a href="#experiences">Expériences</a></li>
+                    <li><a href="#equipe">Notre Équipe</a></li>
+                    <li><a href="#vision">Vision</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                    <li><a href="#admin" id="adminLink" style="display: none;"><i class="fas fa-user-cog"></i> Admin</a></li>
+                </ul>
+                
+                <div class="header-controls">
+                    <button class="theme-toggle" id="themeToggle">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                    <div class="auth-buttons">
+                        <button class="btn btn-login" id="loginBtn">Connexion</button>
+                        <button class="btn btn-signup" id="signupBtn">Inscription</button>
+                    </div>
+                    <button class="mobile-menu-btn" id="mobileMenuBtn">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Menu Mobile -->
+    <div class="mobile-menu-overlay" id="mobileMenuOverlay"></div>
+    <div class="mobile-menu" id="mobileMenu">
+        <button class="close-mobile-menu" id="closeMobileMenu">
+            <i class="fas fa-times"></i>
+        </button>
+        
+        <ul class="mobile-nav-links">
+            <li><a href="#accueil">Accueil</a></li>
+            <li>
+                <a href="#services">Services <button class="toggle-submenu" id="toggleServicesSubmenu"><i class="fas fa-chevron-down"></i></button></a>
+                <ul class="mobile-services-submenu" id="mobileServicesSubmenu">
+                    <li><a href="#service-forms"><i class="fas fa-edit"></i> Conception Formulaires</a></li>
+                    <li><a href="#service-systems"><i class="fas fa-cogs"></i> Systèmes Autonomes</a></li>
+                    <li><a href="#service-platforms"><i class="fas fa-layer-group"></i> Plateformes Collecte</a></li>
+                    <li><a href="#service-cleaning"><i class="fas fa-broom"></i> Nettoyage Données</a></li>
+                    <li><a href="#service-dashboard"><i class="fas fa-chart-bar"></i> Tableaux de Bord</a></li>
+                    <li><a href="#service-stats"><i class="fas fa-chart-line"></i> Analyse Statistique</a></li>
+                    <li><a href="#service-training"><i class="fas fa-graduation-cap"></i> Formation & Support</a></li>
+                </ul>
+            </li>
+            <li><a href="#experiences">Expériences</a></li>
+            <li><a href="#equipe">Notre Équipe</a></li>
+            <li><a href="#vision">Vision</a></li>
+            <li><a href="#contact">Contact</a></li>
+            <li><a href="#admin" id="mobileAdminLink" style="display: none;"><i class="fas fa-user-cog"></i> Admin</a></li>
+        </ul>
+        
+        <div class="mobile-auth-buttons">
+            <button class="btn btn-login" id="mobileLoginBtn" style="width: 100%; margin-bottom: 15px;">Connexion</button>
+            <button class="btn btn-signup" id="mobileSignupBtn" style="width: 100%;">Inscription</button>
+        </div>
+    </div>
+
+    <!-- Pages du site -->
+    <main>
+        <!-- Page d'accueil -->
+        <section id="accueil" class="page active">
+            <section class="hero">
+                <div class="container">
+                    <div class="hero-content">
+                        <div class="hero-text">
+                            <h1 class="hero-title">Collecte et Analyse de <span>Données</span> pour votre Business</h1>
+                            <p class="hero-description">
+                                Masu Data Business transforme vos données brutes en informations exploitables. 
+                                Notre équipe d'experts vous accompagne dans la collecte, l'analyse et l'interprétation 
+                                de vos données pour une prise de décision éclairée.
+                            </p>
+                            <button class="btn btn-primary" id="contactBtn">Demander un Service</button>
+                        </div>
+                        <div class="hero-image">
+                            <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" alt="Analyse de données">
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section Services (aperçu) -->
+            <section class="section" id="services-overview">
+                <div class="container">
+                    <h2 class="section-title">Nos <span>Services</span></h2>
+                    <div class="services-grid">
+                        <div class="service-card fade-in-up">
+                            <div class="service-icon">
+                                <i class="fas fa-edit"></i>
+                            </div>
+                            <h3 class="service-title">Conception de Formulaires</h3>
+                            <p>Création de formulaires avec KoboToolbox, Monkey Forms, CommCare et autres plateformes pour la collecte de données sur le terrain.</p>
+                            <button class="learn-more-btn" onclick="showServiceDetail('forms')">En savoir plus</button>
+                        </div>
+                        
+                        <div class="service-card fade-in-up">
+                            <div class="service-icon">
+                                <i class="fas fa-cogs"></i>
+                            </div>
+                            <h3 class="service-title">Systèmes Autonomes</h3>
+                            <p>Développement de systèmes personnalisés de collecte de données adaptés à vos besoins spécifiques.</p>
+                            <button class="learn-more-btn" onclick="showServiceDetail('systems')">En savoir plus</button>
+                        </div>
+                        
+                        <div class="service-card fade-in-up">
+                            <div class="service-icon">
+                                <i class="fas fa-layer-group"></i>
+                            </div>
+                            <h3 class="service-title">Plateformes de Collecte</h3>
+                            <p>Intégration avec diverses plateformes de collecte de données pour une solution complète.</p>
+                            <button class="learn-more-btn" onclick="showServiceDetail('platforms')">En savoir plus</button>
+                        </div>
+                        
+                        <div class="service-card fade-in-up">
+                            <div class="service-icon">
+                                <i class="fas fa-broom"></i>
+                            </div>
+                            <h3 class="service-title">Nettoyage de Données</h3>
+                            <p>Nettoyage, validation et préparation des données collectées pour les rendre exploitables pour l'analyse.</p>
+                            <button class="learn-more-btn" onclick="showServiceDetail('cleaning')">En savoir plus</button>
+                        </div>
+                        
+                        <div class="service-card fade-in-up">
+                            <div class="service-icon">
+                                <i class="fas fa-chart-bar"></i>
+                            </div>
+                            <h3 class="service-title">Tableaux de Bord</h3>
+                            <p>Création de tableaux de bord interactifs pour visualiser et suivre vos indicateurs de performance clés.</p>
+                            <button class="learn-more-btn" onclick="showServiceDetail('dashboard')">En savoir plus</button>
+                        </div>
+                        
+                        <div class="service-card fade-in-up">
+                            <div class="service-icon">
+                                <i class="fas fa-graduation-cap"></i>
+                            </div>
+                            <h3 class="service-title">Formation & Support</h3>
+                            <p>Formation de votre équipe à l'utilisation des outils de collecte et d'analyse de données.</p>
+                            <button class="learn-more-btn" onclick="showServiceDetail('training')">En savoir plus</button>
+                        </div>
+                    </div>
+                    
+                    <!-- Zone de détail des services -->
+                    <div id="serviceDetailContainer" class="detail-content" style="display: none; margin-top: 50px;">
+                        <div id="serviceDetailContent"></div>
+                        <button class="btn btn-primary" onclick="requestServiceFromDetail()" style="margin-top: 20px;">Demander ce service</button>
+                    </div>
+                </div>
+            </section>
+        </section>
+
+        <!-- Pages détaillées des services -->
+        <section id="service-forms" class="page">
+            <div class="container section">
+                <h2 class="section-title">Conception de <span>Formulaires</span></h2>
+                <div class="service-detail">
+                    <h3 style="color: var(--primary); margin-bottom: 20px;">Service de Conception de Formulaires</h3>
+                    <p>Nous créons des formulaires personnalisés pour la collecte de données sur le terrain en utilisant diverses plateformes adaptées à vos besoins.</p>
+                    
+                    <div class="detail-content" style="margin-top: 30px;">
+                        <h4>Plateformes que nous maîtrisons :</h4>
+                        <div class="platforms-grid">
+                            <div class="platform-card">
+                                <div class="platform-icon">
+                                    <i class="fas fa-cube"></i>
+                                </div>
+                                <h4>KoboToolbox</h4>
+                                <p>Solution open-source pour collecte de données</p>
+                            </div>
+                            
+                            <div class="platform-card">
+                                <div class="platform-icon">
+                                    <i class="fas fa-monkey"></i>
+                                </div>
+                                <h4>Monkey Forms</h4>
+                                <p>Plateforme flexible pour formulaires complexes</p>
+                            </div>
+                            
+                            <div class="platform-card">
+                                <div class="platform-icon">
+                                    <i class="fas fa-mobile-alt"></i>
+                                </div>
+                                <h4>CommCare</h4>
+                                <p>Solution mobile pour collecte sur le terrain</p>
+                            </div>
+                            
+                            <div class="platform-card">
+                                <div class="platform-icon">
+                                    <i class="fas fa-project-diagram"></i>
+                                </div>
+                                <h4>ODK</h4>
+                                <p>Open Data Kit pour collecte multi-plateforme</p>
+                            </div>
+                            
+                            <div class="platform-card">
+                                <div class="platform-icon">
+                                    <i class="fas fa-sync"></i>
+                                </div>
+                                <h4>SurveyCTO</h4>
+                                <p>Solution professionnelle pour recherches</p>
+                            </div>
+                            
+                            <div class="platform-card">
+                                <div class="platform-icon">
+                                    <i class="fas fa-bolt"></i>
+                                </div>
+                                <h4>Form.io</h4>
+                                <p>Plateforme moderne pour formulaires dynamiques</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="service-steps">
+                        <div class="service-step">
+                            <div>
+                                <span class="step-number">1</span>
+                                <strong>Analyse des besoins</strong>
+                            </div>
+                            <p style="margin-top: 10px;">Évaluation de vos objectifs et sélection de la plateforme la plus adaptée.</p>
+                        </div>
+                        
+                        <div class="service-step">
+                            <div>
+                                <span class="step-number">2</span>
+                                <strong>Conception du formulaire</strong>
+                            </div>
+                            <p style="margin-top: 10px;">Création du formulaire avec logique de saut, validation et multi-langues si nécessaire.</p>
+                        </div>
+                        
+                        <div class="service-step">
+                            <div>
+                                <span class="step-number">3</span>
+                                <strong>Configuration mobile</strong>
+                            </div>
+                            <p style="margin-top: 10px;">Configuration pour une utilisation optimale sur applications mobiles.</p>
+                        </div>
+                        
+                        <div class="service-step">
+                            <div>
+                                <span class="step-number">4</span>
+                                <strong>Tests et validation</strong>
+                            </div>
+                            <p style="margin-top: 10px;">Tests rigoureux pour garantir la fiabilité avant déploiement.</p>
+                        </div>
+                    </div>
+                    
+                    <div style="margin-top: 40px; background-color: rgba(108, 99, 255, 0.1); padding: 20px; border-radius: 8px;">
+                        <h4 style="color: var(--secondary); margin-bottom: 10px;">Tarification</h4>
+                        <p>À partir de <strong>$200</strong> par formulaire, selon la complexité. Inclut 2 révisions et la formation de base.</p>
+                        <button class="btn btn-primary" style="margin-top: 15px;" onclick="switchPage('contact'); document.getElementById('service').value='forms';">Demander ce service</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section id="service-systems" class="page">
+            <div class="container section">
+                <h2 class="section-title">Systèmes <span>Autonomes</span> de Collecte</h2>
+                <div class="service-detail">
+                    <h3 style="color: var(--primary); margin-bottom: 20px;">Développement de Systèmes Personnalisés</h3>
+                    <p>Nous concevons et développons des systèmes autonomes de collecte de données entièrement personnalisés selon vos besoins spécifiques.</p>
+                    
+                    <div class="detail-content" style="margin-top: 30px;">
+                        <h4>Ce que nous offrons :</h4>
+                        <ul>
+                            <li>Conception de systèmes sur mesure pour vos processus métier</li>
+                            <li>Développement d'applications web et mobiles dédiées</li>
+                            <li>Intégration avec vos systèmes existants (ERP, CRM, etc.)</li>
+                            <li>Automatisation des flux de données et des rapports</li>
+                            <li>Sécurité et confidentialité des données garanties</li>
+                            <li>Maintenance et support technique continu</li>
+                        </ul>
+                    </div>
+                    
+                    <div style="margin-top: 40px; background-color: rgba(108, 99, 255, 0.1); padding: 20px; border-radius: 8px;">
+                        <h4 style="color: var(--secondary); margin-bottom: 10px;">Tarification</h4>
+                        <p>À partir de <strong>$1,500</strong> selon la complexité du système. Devis personnalisé après analyse des besoins.</p>
+                        <button class="btn btn-primary" style="margin-top: 15px;" onclick="switchPage('contact'); document.getElementById('service').value='systems';">Demander ce service</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section id="service-platforms" class="page">
+            <div class="container section">
+                <h2 class="section-title">Plateformes de <span>Collecte</span></h2>
+                <div class="service-detail">
+                    <h3 style="color: var(--primary); margin-bottom: 20px;">Intégration et Configuration de Plateformes</h3>
+                    <p>Nous vous aidons à choisir, configurer et intégrer la plateforme de collecte de données la plus adaptée à vos besoins.</p>
+                    
+                    <div class="detail-content" style="margin-top: 30px;">
+                        <h4>Nos expertises :</h4>
+                        <ul>
+                            <li><strong>Évaluation comparative</strong> : Analyse des différentes plateformes disponibles</li>
+                            <li><strong>Configuration technique</strong> : Installation et paramétrage optimal</li>
+                            <li><strong>Migration de données</strong> : Transfert sécurisé depuis vos systèmes existants</li>
+                            <li><strong>Intégration API</strong> : Connexion avec vos autres outils métier</li>
+                            <li><strong>Optimisation performance</strong> : Amélioration de la vitesse et fiabilité</li>
+                            <li><strong>Support multi-plateforme</strong> : Web, mobile, offline, etc.</li>
+                        </ul>
+                    </div>
+                    
+                    <div style="margin-top: 40px; background-color: rgba(108, 99, 255, 0.1); padding: 20px; border-radius: 8px;">
+                        <h4 style="color: var(--secondary); margin-bottom: 10px;">Tarification</h4>
+                        <p>À partir de <strong>$500</strong> pour la configuration complète. Support technique inclus pendant 3 mois.</p>
+                        <button class="btn btn-primary" style="margin-top: 15px;" onclick="switchPage('contact'); document.getElementById('service').value='platforms';">Demander ce service</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Pages pour les autres services (similaires) -->
+        <section id="service-cleaning" class="page">
+            <div class="container section">
+                <h2 class="section-title">Nettoyage de <span>Données</span></h2>
+                <div class="service-detail">
+                    <h3 style="color: var(--primary); margin-bottom: 20px;">Service de Nettoyage et Préparation de Données</h3>
+                    <p>Nous nettoyons, validons et préparamos vos données brutes pour les rendre exploitables pour l'analyse et la prise de décision.</p>
+                    
+                    <div class="detail-content" style="margin-top: 30px;">
+                        <h4>Ce que nous offrons :</h4>
+                        <ul>
+                            <li>Identification et correction des erreurs de saisie</li>
+                            <li>Gestion des valeurs manquantes et des doublons</li>
+                            <li>Normalisation et standardisation des données</li>
+                            <li>Validation de la cohérence des données</li>
+                            <li>Préparation des données pour l'analyse</li>
+                        </ul>
+                    </div>
+                    
+                    <div style="margin-top: 40px; background-color: rgba(108, 99, 255, 0.1); padding: 20px; border-radius: 8px;">
+                        <h4 style="color: var(--secondary); margin-bottom: 10px;">Tarification</h4>
+                        <p>À partir de <strong>$150</strong> par jeu de données, selon la taille et la complexité.</p>
+                        <button class="btn btn-primary" style="margin-top: 15px;" onclick="switchPage('contact'); document.getElementById('service').value='cleaning';">Demander ce service</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section id="service-dashboard" class="page">
+            <div class="container section">
+                <h2 class="section-title">Création de <span>Tableaux de Bord</span></h2>
+                <div class="service-detail">
+                    <h3 style="color: var(--primary); margin-bottom: 20px;">Service de Visualisation de Données</h3>
+                    <p>Nous créons des tableaux de bord interactifs et des rapports visuels pour vous aider à comprendre et à communiquer vos données efficacement.</p>
+                    
+                    <div class="detail-content" style="margin-top: 30px;">
+                        <h4>Ce que nous offrons :</h4>
+                        <ul>
+                            <li>Conception de tableaux de bord personnalisés (Power BI, Tableau)</li>
+                            <li>Visualisations interactives et filtrables</li>
+                            <li>Indicateurs de performance clés (KPI) en temps réel</li>
+                            <li>Rapports automatisés et planifiés</li>
+                            <li>Formation à l'utilisation des tableaux de bord</li>
+                        </ul>
+                    </div>
+                    
+                    <div style="margin-top: 40px; background-color: rgba(108, 99, 255, 0.1); padding: 20px; border-radius: 8px;">
+                        <h4 style="color: var(--secondary); margin-bottom: 10px;">Tarification</h4>
+                        <p>À partir de <strong>seulement $199,5</strong> le prix est discutable selon la complexité du tableau de bord.</p>
+                        <button class="btn btn-primary" style="margin-top: 15px;" onclick="switchPage('contact'); document.getElementById('service').value='dashboard';">Demander ce service</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section id="service-stats" class="page">
+            <div class="container section">
+                <h2 class="section-title">Analyse <span>Statistique</span></h2>
+                <div class="service-detail">
+                    <h3 style="color: var(--primary); margin-bottom: 20px;">Service d'Analyse Statistique Avancée</h3>
+                    <p>Nous réalisons des analyses statistiques approfondies pour extraire des insights significatifs de vos données.</p>
+                    
+                    <div class="detail-content" style="margin-top: 30px;">
+                        <h4>Ce que nous offrons :</h4>
+                        <ul>
+                            <li>Analyses descriptives et exploratoires</li>
+                            <li>Tests d'hypothèses et analyses inférentielles</li>
+                            <li>Modélisation prédictive et régression</li>
+                            <li>Analyse de séries temporelles</li>
+                            <li>Rapports d'analyse détaillés avec recommandations</li>
+                        </ul>
+                    </div>
+                    
+                    <div style="margin-top: 40px; background-color: rgba(108, 99, 255, 0.1); padding: 20px; border-radius: 8px;">
+                        <h4 style="color: var(--secondary); margin-bottom: 10px;">Tarification</h4>
+                        <p>À partir de <strong>$250</strong> par analyse, selon la complexité.</p>
+                        <button class="btn btn-primary" style="margin-top: 15px;" onclick="switchPage('contact'); document.getElementById('service').value='stats';">Demander ce service</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section id="service-training" class="page">
+            <div class="container section">
+                <h2 class="section-title">Formation & <span>Support</span></h2>
+                <div class="service-detail">
+                    <h3 style="color: var(--primary); margin-bottom: 20px;">Service de Formation et Accompagnement</h3>
+                    <p>Nous formons votre équipe à l'utilisation des outils de collecte et d'analyse de données pour assurer votre autonomie.</p>
+                    
+                    <div class="detail-content" style="margin-top: 30px;">
+                        <h4>Ce que nous offrons :</h4>
+                        <ul>
+                            <li>Formation à KoboToolbox, Monkey Forms, CommCare, etc.</li>
+                            <li>Formation à l'analyse de données avec Excel, R ou Python</li>
+                            <li>Formation à la visualisation avec Power BI ou Tableau</li>
+                            <li>Support technique et accompagnement</li>
+                            <li>Documentation et guides utilisateurs</li>
+                        </ul>
+                    </div>
+                    
+                    <div style="margin-top: 40px; background-color: rgba(108, 99, 255, 0.1); padding: 20px; border-radius: 8px;">
+                        <h4 style="color: var(--secondary); margin-bottom: 10px;">Tarification</h4>
+                        <p>À partir de <strong>$100</strong> par heure de formation. Forfaits disponibles pour les formations de groupe.</p>
+                        <button class="btn btn-primary" style="margin-top: 15px;" onclick="switchPage('contact'); document.getElementById('service').value='training';">Demander ce service</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Page Expériences -->
+        <section id="experiences" class="page">
+            <div class="container section">
+                <h2 class="section-title">Nos <span>Expériences</span></h2>
+                <div class="experience-content">
+                    <div style="margin-bottom: 30px;">
+                        <h3 style="color: var(--primary); margin-bottom: 20px;">Projets Réalisés</h3>
+                        <p>Depuis sa création, Masu Data Business a accompagné plus de 50 entreprises dans leur transformation numérique par les données. Voici quelques-unes de nos réalisations les plus significatives :</p>
+                    </div>
+                    
+                    <div style="display: grid; gap: 25px;">
+                        <div style="background-color: var(--light); padding: 20px; border-radius: 8px; border-left: 4px solid var(--secondary);">
+                            <h4 style="margin-bottom: 10px;">Optimisation des ventes pour une chaîne de distribution</h4>
+                            <p>Analyse des données de vente sur 3 ans et mise en place d'un modèle prédictif qui a augmenté les ventes de 18% en 6 mois.</p>
+                        </div>
+                        
+                        <div style="background-color: var(--light); padding: 20px; border-radius: 8px; border-left: 4px solid var(--accent);">
+                            <h4 style="margin-bottom: 10px;">Réduction des coûts logistiques</h4>
+                            <p>Analyse des routes de livraison et optimisation qui a permis de réduire les coûts de carburant de 22% pour une entreprise de transport.</p>
+                        </div>
+                        
+                        <div style="background-color: var(--light); padding: 20px; border-radius: 8px; border-left: 4px solid var(--primary);">
+                            <h4 style="margin-bottom: 10px;">Prévention de la fraude bancaire</h4>
+                            <p>Développement d'un système de détection d'anomalies qui a permis de réduire les fraudes de 35% pour une institution financière.</p>
+                        </div>
+                    </div>
+                    
+                    <div style="margin-top: 40px;">
+                        <h3 style="color: var(--primary); margin-bottom: 20px;">Technologies Utilisées</h3>
+                        <div style="display: flex; flex-wrap: wrap; gap: 15px;">
+                            <span style="background-color: var(--secondary); color: white; padding: 8px 15px; border-radius: 20px;">Python</span>
+                            <span style="background-color: var(--primary); color: white; padding: 8px 15px; border-radius: 20px;">R</span>
+                            <span style="background-color: var(--accent); color: white; padding: 8px 15px; border-radius: 20px;">SQL</span>
+                            <span style="background-color: #6C63FF; color: white; padding: 8px 15px; border-radius: 20px;">Tableau</span>
+                            <span style="background-color: #2A5B8C; color: white; padding: 8px 15px; border-radius: 20px;">Power BI</span>
+                            <span style="background-color: #00B894; color: white; padding: 8px 15px; border-radius: 20px;">TensorFlow</span>
+                            <span style="background-color: #E30000; color: white; padding: 8px 15px; border-radius: 20px;">KoboToolbox</span>
+                            <span style="background-color: #3CC8C8; color: white; padding: 8px 15px; border-radius: 20px;">Monkey Forms</span>
+                            <span style="background-color: #FF6B6B; color: white; padding: 8px 15px; border-radius: 20px;">CommCare</span>
+                            <span style="background-color: #4ECDC4; color: white; padding: 8px 15px; border-radius: 20px;">ODK</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Page Notre Équipe -->
+        <section id="equipe" class="page">
+            <div class="container section">
+                <h2 class="section-title">Notre <span>Équipe</span></h2>
+                <div class="team-grid">
+                    <div class="team-card fade-in-up">
+                        <div class="team-img">
+                            <i class="fas fa-user-tie"></i>
+                        </div>
+                        <div class="team-info">
+                            <h3 class="team-name">Jacques</h3>
+                            <div class="team-role">Analyste de Données & Propriétaire</div>
+                            <p>Expert en analyse de données avec plus de 10 ans d'expérience. Jacques a fondé Masu Data Business pour aider les entreprises à exploiter le potentiel de leurs données.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="team-card fade-in-up">
+                        <div class="team-img">
+                            <i class="fas fa-user-circle"></i>
+                        </div>
+                        <div class="team-info">
+                            <h3 class="team-name">Marie</h3>
+                            <div class="team-role">Data Scientist</div>
+                            <p>Spécialiste en machine learning et intelligence artificielle. Marie développe des modèles prédictifs pour anticiper les tendances du marché.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="team-card fade-in-up">
+                        <div class="team-img">
+                            <i class="fas fa-user-circle"></i>
+                        </div>
+                        <div class="team-info">
+                            <h3 class="team-name">David</h3>
+                            <div class="team-role">Ingénieur Data</div>
+                            <p>Expert en architecture de données et en ETL. David conçoit et met en œuvre des solutions de collecte et de stockage de données.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="team-card fade-in-up">
+                        <div class="team-img">
+                            <i class="fas fa-user-circle"></i>
+                        </div>
+                        <div class="team-info">
+                            <h3 class="team-name">Sophie</h3>
+                            <div class="team-role">Consultante en Analyse</div>
+                            <p>Spécialiste en visualisation de données et en analyse commerciale. Sophie transforme les données complexes en insights actionnables.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Page Vision -->
+        <section id="vision" class="page">
+            <div class="container section">
+                <h2 class="section-title">Notre <span>Vision</span></h2>
+                <div class="vision-content">
+                    <div style="margin-bottom: 30px;">
+                        <h3 style="color: var(--primary); margin-bottom: 20px;">Transformer l'Afrique par les données</h3>
+                        <p>Chez Masu Data Business, nous croyons que les données sont le moteur de la transformation numérique en Afrique. Notre vision est de devenir le leader de l'analyse de données en Afrique centrale, en fournissant des solutions innovantes qui aident les entreprises à prendre des décisions éclairées et à optimiser leurs performances.</p>
+                    </div>
+                    
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 25px; margin-top: 40px;">
+                        <div style="text-align: center;">
+                            <div style="font-size: 40px; color: var(--secondary); margin-bottom: 15px;">
+                                <i class="fas fa-bullseye"></i>
+                            </div>
+                            <h4 style="margin-bottom: 10px;">Notre Mission</h4>
+                            <p>Fournir des solutions d'analyse de données accessibles et personnalisées pour les entreprises de toutes tailles.</p>
+                        </div>
+                        
+                        <div style="text-align: center;">
+                            <div style="font-size: 40px; color: var(--accent); margin-bottom: 15px;">
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <h4 style="margin-bottom: 10px;">Nos Valeurs</h4>
+                            <p>Innovation, intégrité, excellence et engagement envers la satisfaction de nos clients.</p>
+                        </div>
+                        
+                        <div style="text-align: center;">
+                            <div style="font-size: 40px; color: var(--primary); margin-bottom: 15px;">
+                                <i class="fas fa-chart-line"></i>
+                            </div>
+                            <h4 style="margin-bottom: 10px;">Notre Objectif</h4>
+                            <p>Doubler notre clientèle d'ici 2025 et étendre nos services à trois nouveaux pays africains.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Page Contact -->
+        <section id="contact" class="page">
+            <div class="container section">
+                <h2 class="section-title">Demande de <span>Service</span></h2>
+                
+                <div class="contact-section">
+                    <h3 style="color: var(--primary); margin-bottom: 20px;">Formulaire de Demande</h3>
+                    <p style="margin-bottom: 30px;">Remplissez ce formulaire pour demander nos services. Nous vous répondrons dans les 24 heures et vous recevrez une confirmation par email.</p>
+                    
+                    <form class="contact-form" id="serviceForm">
+                        <div class="form-group">
+                            <label class="form-label" for="name">Nom complet *</label>
+                            <input type="text" id="name" class="form-input" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label" for="email">Adresse e-mail *</label>
+                            <input type="email" id="email" class="form-input" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label" for="phone">Numéro de téléphone *</label>
+                            <input type="tel" id="phone" class="form-input" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label" for="company">Entreprise / Organisation</label>
+                            <input type="text" id="company" class="form-input">
+                        </div>
+                        
+                        <div class="form-group full-width">
+                            <label class="form-label" for="service">Service demandé *</label>
+                            <select id="service" class="form-select" required>
+                                <option value="">Sélectionnez un service</option>
+                                <option value="forms">Conception de formulaires</option>
+                                <option value="systems">Systèmes autonomes personnalisés</option>
+                                <option value="platforms">Configuration plateformes de collecte</option>
+                                <option value="cleaning">Nettoyage de données</option>
+                                <option value="dashboard">Création de tableau de bord</option>
+                                <option value="stats">Analyse statistique</option>
+                                <option value="training">Formation & Support</option>
+                                <option value="other">Autre service</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group full-width">
+                            <label class="form-label" for="message">Détails de votre demande *</label>
+                            <textarea id="message" class="form-textarea" placeholder="Décrivez votre projet ou vos besoins en détail..." required></textarea>
+                        </div>
+                        
+                        <!-- Section paiement dans le formulaire -->
+                        <div class="form-group full-width">
+                            <label class="form-label">Méthode de paiement préférée *</label>
+                            <div class="payment-options">
+                                <div class="payment-option">
+                                    <div class="payment-icon airtel-icon">
+                                        <i class="fas fa-mobile-alt"></i>
+                                    </div>
+                                    <h4>Airtel Money</h4>
+                                    <p>Paiement mobile via Airtel Money</p>
+                                    <input type="radio" name="payment" value="airtel" id="airtel-payment" required>
+                                    <label for="airtel-payment">Sélectionner</label>
+                                </div>
+                                
+                                <div class="payment-option">
+                                    <div class="payment-icon crypto-icon">
+                                        <i class="fab fa-bitcoin"></i>
+                                    </div>
+                                    <h4>Crypto-monnaies</h4>
+                                    <p>Cardano, Bitcoin, etc.</p>
+                                    <input type="radio" name="payment" value="crypto" id="crypto-payment" required>
+                                    <label for="crypto-payment">Sélectionner</label>
+                                </div>
+                            </div>
+                            
+                            <!-- Numéro Airtel (affiché seulement si sélectionné) -->
+                            <div class="payment-number" id="airtel-number">
+                                <p><strong>Numéro de paiement Airtel Money :</strong><br>+243 973 389 118</p>
+                                <p style="font-size: 14px; margin-top: 10px;">Veuillez effectuer le paiement après confirmation de votre commande.</p>
+                            </div>
+                            
+                            <!-- Instructions Crypto (affichées seulement si sélectionné) -->
+                            <div class="crypto-instructions" id="crypto-instructions">
+                                <p><strong>Instructions pour paiement crypto :</strong></p>
+                                <p>1. Contactez-nous sur WhatsApp : <a href="https://wa.me/243973380118" target="_blank">WhatsApp</a></p>
+                                <p>2. Nous vous enverrons l'adresse de paiement (Cardano, Bitcoin ou autre)</p>
+                                <p>3. Effectuez le paiement à l'adresse fournie</p>
+                                <p style="font-size: 14px; margin-top: 10px;">Nous acceptons Cardano (Yoroi, Vesper, Eternl wallets), Bitcoin et autres cryptos principales.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group full-width" style="text-align: center;">
+                            <button type="submit" class="btn btn-primary" style="font-size: 18px; padding: 15px 40px;">Envoyer la demande</button>
+                        </div>
+                    </form>
+                    
+                    <!-- Message de confirmation -->
+                    <div class="confirmation-message" id="confirmationMessage">
+                        <h4 style="color: var(--accent); margin-bottom: 10px;">Demande envoyée avec succès !</h4>
+                        <p id="confirmationText"></p>
+                        <p style="margin-top: 10px; font-size: 14px;"><i class="fas fa-envelope"></i> Une confirmation a été envoyée à votre adresse email.</p>
+                    </div>
+                </div>
+                
+                <!-- Section Informations de contact -->
+                <div class="payment-section">
+                    <h3 style="color: var(--primary); margin-bottom: 20px;">Informations de Contact</h3>
+                    
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 30px; margin-top: 20px;">
+                        <div style="padding: 20px; background-color: var(--light); border-radius: 8px;">
+                            <h4 style="color: var(--primary); margin-bottom: 15px;"><i class="fas fa-map-marker-alt"></i> Adresse</h4>
+                            <p>Goma, République Démocratique du Congo</p>
+                        </div>
+                        
+                        <div style="padding: 20px; background-color: var(--light); border-radius: 8px;">
+                            <h4 style="color: var(--primary); margin-bottom: 15px;"><i class="fas fa-phone"></i> Téléphone</h4>
+                            <p>+243 973 380 118 (Jacques)</p>
+                            <p style="margin-top: 10px; font-size: 14px;">Analyste de données & Propriétaire</p>
+                        </div>
+                        
+                        <div style="padding: 20px; background-color: var(--light); border-radius: 8px;">
+                            <h4 style="color: var(--primary); margin-bottom: 15px;"><i class="fas fa-envelope"></i> Email</h4>
+                            <p>masudatabusiness@gmail.com</p>
+                            <p style="margin-top: 10px; font-size: 14px;">Réponse sous 24h avec notification email</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Page Admin -->
+        <section id="admin" class="page">
+            <div class="container section">
+                <h2 class="section-title">Espace <span>Administrateur</span></h2>
+                <div class="admin-panel">
+                    <div class="admin-actions">
+                        <button class="admin-btn" onclick="showSubmissions()"><i class="fas fa-list"></i> Voir les soumissions</button>
+                        <button class="admin-btn" onclick="exportSubmissions()"><i class="fas fa-download"></i> Exporter les données</button>
+                        <button class="admin-btn" onclick="sendEmailNotifications()"><i class="fas fa-envelope"></i> Envoyer notifications</button>
+                        <button class="admin-btn" onclick="clearSubmissions()"><i class="fas fa-trash"></i> Effacer les soumissions</button>
+                        <button class="admin-btn" onclick="logoutAdmin()"><i class="fas fa-sign-out-alt"></i> Déconnexion</button>
+                    </div>
+                    
+                    <div id="submissionsContainer">
+                        <!-- Les soumissions seront affichées ici -->
+                    </div>
+                    
+                    <div id="noSubmissions" style="text-align: center; padding: 50px; display: none;">
+                        <i class="fas fa-inbox" style="font-size: 60px; color: var(--text-light); margin-bottom: 20px;"></i>
+                        <h3 style="color: var(--text-light); margin-bottom: 15px;">Aucune soumission</h3>
+                        <p>Les demandes de service apparaîtront ici lorsqu'elles seront soumises.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div>
+                    <div class="footer-logo">Masu<span>Data</span></div>
+                    <p class="footer-description">
+                        Masu Data Business est une entreprise spécialisée dans la collecte et l'analyse de données basée à Goma. Nous transformons vos données en opportunités business.
+                    </p>
+                    <div class="social-links">
+                        <a href="https://www.facebook.com/share/1BhjVodNsY/" target="_blank" class="social-icon">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="https://www.linkedin.com/in/jacques-masuruku-390588390" target="_blank" class="social-icon">
+                            <i class="fab fa-linkedin-in"></i>
+                        </a>
+                        <a href="https://wa.me/243973380118" target="_blank" class="social-icon">
+                            <i class="fab fa-whatsapp"></i>
+                        </a>
+                        <a href="#" class="social-icon">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h3 class="footer-title">Navigation</h3>
+                    <ul class="footer-links">
+                        <li><a onclick="switchPage('accueil')">Accueil</a></li>
+                        <li><a onclick="switchPage('services-overview')">Services</a></li>
+                        <li><a onclick="switchPage('experiences')">Expériences</a></li>
+                        <li><a onclick="switchPage('equipe')">Notre Équipe</a></li>
+                        <li><a onclick="switchPage('vision')">Vision</a></li>
+                        <li><a onclick="switchPage('contact')">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="footer-title">Services</h3>
+                    <ul class="footer-links">
+                        <li><a onclick="switchPage('service-forms')">Conception de Formulaires</a></li>
+                        <li><a onclick="switchPage('service-systems')">Systèmes Autonomes</a></li>
+                        <li><a onclick="switchPage('service-platforms')">Plateformes de Collecte</a></li>
+                        <li><a onclick="switchPage('service-cleaning')">Nettoyage de Données</a></li>
+                        <li><a onclick="switchPage('service-dashboard')">Tableaux de Bord</a></li>
+                        <li><a onclick="switchPage('service-training')">Formation & Support</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="footer-title">Contactez-nous</h3>
+                    <div class="contact-info">
+                        <div>
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>Goma, République Démocratique du Congo</span>
+                        </div>
+                        <div>
+                            <i class="fas fa-phone"></i>
+                            <span>+243 973 380 118</span>
+                        </div>
+                        <div>
+                            <i class="fab fa-whatsapp"></i>
+                            <span><a href="https://wa.me/243973380118" target="_blank" style="color: #bbbbbb;">WhatsApp</a></span>
+                        </div>
+                        <div>
+                            <i class="fas fa-envelope"></i>
+                            <span>jacquesmasuruku2@gmail.com</span>
+                        </div>
+                        <div>
+                            <i class="fas fa-user-tie"></i>
+                            <span>Jacques, Analyste de données & Propriétaire</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2025 Masu Data Business. Tous droits réservés. | <a href="#" style="color: #bbbbbb; text-decoration: none;" onclick="switchPage('contact')">Politique de confidentialité</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modal de connexion -->
+    <div class="modal" id="loginModal">
+        <div class="modal-content">
+            <button class="close-modal" id="closeLoginModal">&times;</button>
+            <h2 class="modal-title">Connexion</h2>
+            <form id="loginForm">
+                <div class="form-group">
+                    <label class="form-label" for="loginEmail">Adresse e-mail</label>
+                    <input type="email" id="loginEmail" class="form-input" required>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label" for="loginPassword">Mot de passe</label>
+                    <input type="password" id="loginPassword" class="form-input" required>
+                </div>
+                
+                <div class="form-group" style="margin-top: 20px;">
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">Se connecter</button>
+                </div>
+                
+                <div style="text-align: center; margin-top: 20px;">
+                    <p>Pas encore de compte ? <a href="#" id="switchToSignup" style="color: var(--secondary); text-decoration: none;">S'inscrire</a></p>
+                </div>
+            </form>
+        </div>
+    </div>
+    
+    <!-- Modal d'inscription -->
+    <div class="modal" id="signupModal">
+        <div class="modal-content">
+            <button class="close-modal" id="closeSignupModal">&times;</button>
+            <h2 class="modal-title">Inscription Client</h2>
+            <form id="signupForm">
+                <div class="form-group">
+                    <label class="form-label" for="signupName">Nom complet</label>
+                    <input type="text" id="signupName" class="form-input" required>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label" for="signupEmail">Adresse e-mail</label>
+                    <input type="email" id="signupEmail" class="form-input" required>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label" for="signupPhone">Numéro de téléphone</label>
+                    <input type="tel" id="signupPhone" class="form-input" required>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label" for="signupPassword">Mot de passe</label>
+                    <input type="password" id="signupPassword" class="form-input" required>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label" for="signupConfirmPassword">Confirmer le mot de passe</label>
+                    <input type="password" id="signupConfirmPassword" class="form-input" required>
+                </div>
+                
+                <div class="form-group" style="margin-top: 20px;">
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">S'inscrire</button>
+                </div>
+                
+                <div style="text-align: center; margin-top: 20px;">
+                    <p>Déjà un compte ? <a href="#" id="switchToLogin" style="color: var(--secondary); text-decoration: none;">Se connecter</a></p>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Stockage des soumissions (simulation d'une base de données)
+        let serviceSubmissions = JSON.parse(localStorage.getItem('masudata_submissions')) || [];
+        let currentUser = JSON.parse(localStorage.getItem('masudata_user')) || null;
+        let isAdminLoggedIn = localStorage.getItem('masudata_admin') === 'true';
+        let welcomeShown = localStorage.getItem('masudata_welcome_shown') === 'true';
+        
+        // Navigation entre les pages
+        function switchPage(pageId) {
+            // Masquer toutes les pages
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active');
+            });
+            
+            // Afficher la page demandée
+            const activePage = document.getElementById(pageId);
+            if (activePage) {
+                activePage.classList.add('active');
+            }
+            
+            // Mettre à jour les liens actifs
+            document.querySelectorAll('.nav-links a').forEach(link => {
+                link.classList.remove('active-page');
+                if (link.getAttribute('href') === `#${pageId}`) {
+                    link.classList.add('active-page');
+                }
+            });
+            
+            // Mettre à jour les liens mobiles actifs
+            document.querySelectorAll('.mobile-nav-links a').forEach(link => {
+                link.classList.remove('active-page');
+                if (link.getAttribute('href') === `#${pageId}`) {
+                    link.classList.add('active-page');
+                }
+            });
+            
+            // Si on va sur la page admin, afficher les soumissions
+            if (pageId === 'admin' && isAdminLoggedIn) {
+                showSubmissions();
+            }
+            
+            // Fermer le menu mobile si ouvert
+            closeMobileMenu();
+            
+            // Fermer les détails de service si ouvert
+            document.getElementById('serviceDetailContainer').style.display = 'none';
+            
+            // Faire défiler vers le haut
+            window.scrollTo(0, 0);
+        }
+        
+        // Mode sombre
+        const themeToggle = document.getElementById('themeToggle');
+        const themeIcon = themeToggle.querySelector('i');
+        
+        themeToggle.addEventListener('click', () => {
+            document.body.classList.toggle('dark-mode');
+            
+            if (document.body.classList.contains('dark-mode')) {
+                themeIcon.classList.remove('fa-moon');
+                themeIcon.classList.add('fa-sun');
+                localStorage.setItem('theme', 'dark');
+            } else {
+                themeIcon.classList.remove('fa-sun');
+                themeIcon.classList.add('fa-moon');
+                localStorage.setItem('theme', 'light');
+            }
+        });
+        
+        // Vérifier le thème sauvegardé
+        if (localStorage.getItem('theme') === 'dark') {
+            document.body.classList.add('dark-mode');
+            themeIcon.classList.remove('fa-moon');
+            themeIcon.classList.add('fa-sun');
+        }
+        
+        // Afficher la notification de bienvenue
+        function showWelcomeNotification() {
+            if (!welcomeShown) {
+                setTimeout(() => {
+                    document.getElementById('welcomeNotification').classList.add('show');
+                    localStorage.setItem('masudata_welcome_shown', 'true');
+                    welcomeShown = true;
+                }, 2000);
+            }
+        }
+        
+        // Fermer la notification de bienvenue
+        document.getElementById('closeNotification').addEventListener('click', function() {
+            document.getElementById('welcomeNotification').classList.remove('show');
+        });
+        
+        // Afficher les détails d'un service
+        function showServiceDetail(serviceId) {
+            const container = document.getElementById('serviceDetailContainer');
+            const content = document.getElementById('serviceDetailContent');
+            
+            let serviceName = '';
+            let serviceDescription = '';
+            
+            switch(serviceId) {
+                case 'forms':
+                    serviceName = 'Conception de Formulaires';
+                    serviceDescription = `
+                        <h4>Plateformes que nous maîtrisons :</h4>
+                        <ul>
+                            <li><strong>KoboToolbox</strong> : Solution open-source pour collecte de données</li>
+                            <li><strong>Monkey Forms</strong> : Plateforme flexible pour formulaires complexes</li>
+                            <li><strong>CommCare</strong> : Solution mobile pour collecte sur le terrain</li>
+                            <li><strong>ODK (Open Data Kit)</strong> : Collecte multi-plateforme</li>
+                            <li><strong>SurveyCTO</strong> : Solution professionnelle pour recherches</li>
+                            <li><strong>Form.io</strong> : Plateforme moderne pour formulaires dynamiques</li>
+                        </ul>
+                        <p><strong>Tarif :</strong> À partir de $200 par formulaire</p>
+                        <p><strong>Délai :</strong> 3-5 jours ouvrables selon la complexité</p>
+                    `;
+                    break;
+                case 'systems':
+                    serviceName = 'Systèmes Autonomes Personnalisés';
+                    serviceDescription = `
+                        <h4>Ce que nous offrons :</h4>
+                        <ul>
+                            <li>Conception de systèmes sur mesure pour vos processus métier</li>
+                            <li>Développement d'applications web et mobiles dédiées</li>
+                            <li>Intégration avec vos systèmes existants (ERP, CRM, etc.)</li>
+                            <li>Automatisation des flux de données et des rapports</li>
+                            <li>Sécurité et confidentialité des données garanties</li>
+                            <li>Maintenance et support technique continu</li>
+                        </ul>
+                        <p><strong>Tarif :</strong> À partir de $1,500 selon la complexité</p>
+                        <p><strong>Délai :</strong> Devis personnalisé après analyse des besoins</p>
+                    `;
+                    break;
+                case 'platforms':
+                    serviceName = 'Configuration de Plateformes de Collecte';
+                    serviceDescription = `
+                        <h4>Nos expertises :</h4>
+                        <ul>
+                            <li><strong>Évaluation comparative</strong> : Analyse des différentes plateformes disponibles</li>
+                            <li><strong>Configuration technique</strong> : Installation et paramétrage optimal</li>
+                            <li><strong>Migration de données</strong> : Transfert sécurisé depuis vos systèmes existants</li>
+                            <li><strong>Intégration API</strong> : Connexion avec vos autres outils métier</li>
+                            <li><strong>Optimisation performance</strong> : Amélioration de la vitesse et fiabilité</li>
+                            <li><strong>Support multi-plateforme</strong> : Web, mobile, offline, etc.</li>
+                        </ul>
+                        <p><strong>Tarif :</strong> À partir de $500 pour la configuration complète</p>
+                        <p><strong>Délai :</strong> 2-3 jours ouvrables pour l'installation</p>
+                    `;
+                    break;
+                case 'cleaning':
+                    serviceName = 'Nettoyage de Données';
+                    serviceDescription = `
+                        <h4>Ce que nous offrons :</h4>
+                        <ul>
+                            <li>Identification et correction des erreurs de saisie</li>
+                            <li>Gestion des valeurs manquantes et des doublons</li>
+                            <li>Normalisation et standardisation des données</li>
+                            <li>Validation de la cohérence des données</li>
+                            <li>Préparation pour analyse</li>
+                        </ul>
+                        <p><strong>Tarif :</strong> À partir de $150 par jeu de données</p>
+                        <p><strong>Délai :</strong> 2-4 jours ouvrables selon le volume</p>
+                    `;
+                    break;
+                case 'dashboard':
+                    serviceName = 'Création de Tableaux de Bord';
+                    serviceDescription = `
+                        <h4>Ce que nous offrons :</h4>
+                        <ul>
+                            <li>Conception de tableaux de bord interactifs</li>
+                            <li>Visualisations personnalisées (graphiques, cartes, etc.)</li>
+                            <li>Indicateurs de performance clés (KPI)</li>
+                            <li>Rapports automatisés et planifiés</li>
+                            <li>Formation à l'utilisation</li>
+                        </ul>
+                        <p><strong>Tarif :</strong> À partir de $300 par tableau de bord</p>
+                        <p><strong>Délai :</strong> 5-7 jours ouvrables</p>
+                    `;
+                    break;
+                case 'training':
+                    serviceName = 'Formation & Support';
+                    serviceDescription = `
+                        <h4>Ce que nous offrons :</h4>
+                        <ul>
+                            <li>Formation à KoboToolbox, Monkey Forms, CommCare, etc.</li>
+                            <li>Formation à l'analyse de données avec Excel, R ou Python</li>
+                            <li>Formation à la visualisation avec Power BI ou Tableau</li>
+                            <li>Support technique et accompagnement</li>
+                            <li>Documentation et guides</li>
+                        </ul>
+                        <p><strong>Tarif :</strong> À partir de $100 par heure</p>
+                        <p><strong>Délai :</strong> Planification selon votre disponibilité</p>
+                    `;
+                    break;
+            }
+            
+            content.innerHTML = `
+                <h3 style="color: var(--primary); margin-bottom: 15px;">${serviceName}</h3>
+                ${serviceDescription}
+            `;
+            
+            container.style.display = 'block';
+            
+            // Faire défiler vers la section des détails
+            container.scrollIntoView({ behavior: 'smooth' });
+        }
+        
+        // Demander un service depuis les détails
+        function requestServiceFromDetail() {
+            switchPage('contact');
+        }
+        
+        // Menu mobile
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        const mobileMenuOverlay = document.getElementById('mobileMenuOverlay');
+        const closeMobileMenuBtn = document.getElementById('closeMobileMenu');
+        
+        function openMobileMenu() {
+            mobileMenu.classList.add('active');
+            mobileMenuOverlay.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+        
+        function closeMobileMenu() {
+            mobileMenu.classList.remove('active');
+            mobileMenuOverlay.classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+        
+        mobileMenuBtn.addEventListener('click', openMobileMenu);
+        closeMobileMenuBtn.addEventListener('click', closeMobileMenu);
+        mobileMenuOverlay.addEventListener('click', closeMobileMenu);
+        
+        // Sous-menu services mobile
+        const toggleServicesSubmenu = document.getElementById('toggleServicesSubmenu');
+        const mobileServicesSubmenu = document.getElementById('mobileServicesSubmenu');
+        
+        toggleServicesSubmenu.addEventListener('click', (e) => {
+            e.preventDefault();
+            mobileServicesSubmenu.classList.toggle('active');
+            
+            if (mobileServicesSubmenu.classList.contains('active')) {
+                toggleServicesSubmenu.innerHTML = '<i class="fas fa-chevron-up"></i>';
+            } else {
+                toggleServicesSubmenu.innerHTML = '<i class="fas fa-chevron-down"></i>';
+            }
+        });
+        
+        // Navigation des liens mobiles
+        document.querySelectorAll('.mobile-nav-links a, .mobile-services-submenu a').forEach(link => {
+            link.addEventListener('click', function(e) {
+                if (this.getAttribute('href').startsWith('#')) {
+                    e.preventDefault();
+                    const pageId = this.getAttribute('href').substring(1);
+                    switchPage(pageId);
+                }
+            });
+        });
+        
+        // Navigation des liens desktop
+        document.querySelectorAll('.nav-links a, .services-menu a').forEach(link => {
+            link.addEventListener('click', function(e) {
+                if (this.getAttribute('href').startsWith('#')) {
+                    e.preventDefault();
+                    const pageId = this.getAttribute('href').substring(1);
+                    switchPage(pageId);
+                }
+            });
+        });
+        
+        // Navigation des liens du footer
+        document.querySelectorAll('.footer-links a').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                const pageId = this.getAttribute('onclick')?.match(/switchPage\('([^']+)'\)/)?.[1];
+                if (pageId) {
+                    switchPage(pageId);
+                }
+            });
+        });
+        
+        // Gestion des modales de connexion/inscription
+        const loginBtn = document.getElementById('loginBtn');
+        const signupBtn = document.getElementById('signupBtn');
+        const loginModal = document.getElementById('loginModal');
+        const signupModal = document.getElementById('signupModal');
+        const closeLoginModal = document.getElementById('closeLoginModal');
+        const closeSignupModal = document.getElementById('closeSignupModal');
+        const switchToSignup = document.getElementById('switchToSignup');
+        const switchToLogin = document.getElementById('switchToLogin');
+        const mobileLoginBtn = document.getElementById('mobileLoginBtn');
+        const mobileSignupBtn = document.getElementById('mobileSignupBtn');
+        
+        loginBtn.addEventListener('click', () => {
+            loginModal.style.display = 'flex';
+            closeMobileMenu();
+        });
+        
+        signupBtn.addEventListener('click', () => {
+            signupModal.style.display = 'flex';
+            closeMobileMenu();
+        });
+        
+        mobileLoginBtn.addEventListener('click', () => {
+            loginModal.style.display = 'flex';
+            closeMobileMenu();
+        });
+        
+        mobileSignupBtn.addEventListener('click', () => {
+            signupModal.style.display = 'flex';
+            closeMobileMenu();
+        });
+        
+        closeLoginModal.addEventListener('click', () => {
+            loginModal.style.display = 'none';
+        });
+        
+        closeSignupModal.addEventListener('click', () => {
+            signupModal.style.display = 'none';
+        });
+        
+        switchToSignup.addEventListener('click', (e) => {
+            e.preventDefault();
+            loginModal.style.display = 'none';
+            signupModal.style.display = 'flex';
+        });
+        
+        switchToLogin.addEventListener('click', (e) => {
+            e.preventDefault();
+            signupModal.style.display = 'none';
+            loginModal.style.display = 'flex';
+        });
+        
+        // Fermer les modales en cliquant à l'extérieur
+        window.addEventListener('click', (e) => {
+            if (e.target === loginModal) {
+                loginModal.style.display = 'none';
+            }
+            if (e.target === signupModal) {
+                signupModal.style.display = 'none';
+            }
+        });
+        
+        // Gestion du formulaire de demande de service
+        const serviceForm = document.getElementById('serviceForm');
+        const airtelNumber = document.getElementById('airtel-number');
+        const cryptoInstructions = document.getElementById('crypto-instructions');
+        const confirmationMessage = document.getElementById('confirmationMessage');
+        const confirmationText = document.getElementById('confirmationText');
+        
+        // Gestion des méthodes de paiement
+        document.querySelectorAll('input[name="payment"]').forEach(radio => {
+            radio.addEventListener('change', function() {
+                if (this.value === 'airtel') {
+                    airtelNumber.style.display = 'block';
+                    cryptoInstructions.style.display = 'none';
+                } else if (this.value === 'crypto') {
+                    airtelNumber.style.display = 'none';
+                    cryptoInstructions.style.display = 'block';
+                } else {
+                    airtelNumber.style.display = 'none';
+                    cryptoInstructions.style.display = 'none';
+                }
+            });
+        });
+        
+        serviceForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            // Récupérer les données du formulaire
+            const formData = {
+                id: Date.now(),
+                name: document.getElementById('name').value,
+                email: document.getElementById('email').value,
+                phone: document.getElementById('phone').value,
+                company: document.getElementById('company').value,
+                service: document.getElementById('service').value,
+                message: document.getElementById('message').value,
+                payment: document.querySelector('input[name="payment"]:checked').value,
+                date: new Date().toLocaleString(),
+                status: 'Nouvelle',
+                notified: false
+            };
+            
+            // Ajouter à la liste des soumissions
+            serviceSubmissions.push(formData);
+            localStorage.setItem('masudata_submissions', JSON.stringify(serviceSubmissions));
+            
+            // Simuler l'envoi d'un email de confirmation
+            simulateEmailNotification(formData);
+            
+            // Préparer le message de confirmation
+            let paymentInstructions = '';
+            if (formData.payment === 'airtel') {
+                paymentInstructions = 'Veuillez effectuer le paiement Airtel Money au numéro : +243 973 389 118';
+            } else if (formData.payment === 'crypto') {
+                paymentInstructions = 'Veuillez nous contacter sur WhatsApp (wa.me/243973380118) pour obtenir l\'adresse de paiement crypto.';
+            }
+            
+            confirmationText.innerHTML = `
+                Merci <strong>${formData.name}</strong> pour votre demande !<br><br>
+                Nous avons bien reçu votre demande pour le service : <strong>${getServiceName(formData.service)}</strong>.<br>
+                Nous vous contacterons dans les 24 heures à l'adresse <strong>${formData.email}</strong> ou au <strong>${formData.phone}</strong>.<br><br>
+                <strong>Instructions de paiement :</strong> ${paymentInstructions}
+            `;
+            
+            confirmationMessage.style.display = 'block';
+            
+            // Réinitialiser le formulaire
+            serviceForm.reset();
+            airtelNumber.style.display = 'none';
+            cryptoInstructions.style.display = 'none';
+            
+            // Faire défiler vers le message de confirmation
+            confirmationMessage.scrollIntoView({ behavior: 'smooth' });
+            
+            // Si l'admin est connecté, mettre à jour l'affichage
+            if (isAdminLoggedIn) {
+                showSubmissions();
+            }
+        });
+        
+        // Fonction pour simuler l'envoi d'un email
+        function simulateEmailNotification(submission) {
+            // En réalité, ici vous intégreriez un service d'envoi d'email
+            // comme SendGrid, Mailgun, ou une API SMTP
+            
+            console.log(`=== EMAIL SIMULÉ À ${submission.email} ===`);
+            console.log(`Objet: Confirmation de votre demande de service - Masu Data Business`);
+            console.log(`Cher(e) ${submission.name},`);
+            console.log(`Nous avons bien reçu votre demande pour le service : ${getServiceName(submission.service)}`);
+            console.log(`Notre équipe l'examinera et vous répondra dans les 24 heures.`);
+            console.log(`Détails de votre demande:`);
+            console.log(`- Service: ${getServiceName(submission.service)}`);
+            console.log(`- Date: ${submission.date}`);
+            console.log(`- Message: ${submission.message.substring(0, 100)}...`);
+            console.log(`Cordialement,`);
+            console.log(`L'équipe Masu Data Business`);
+            console.log(`jacquesmasuruku2@gmail.com | +243 973 380 118`);
+            console.log(`=========================================`);
+            
+            // Marquer comme notifié
+            submission.notified = true;
+            localStorage.setItem('masudata_submissions', JSON.stringify(serviceSubmissions));
+        }
+        
+        // Fonction pour obtenir le nom du service
+        function getServiceName(serviceId) {
+            const services = {
+                'forms': 'Conception de formulaires',
+                'systems': 'Systèmes autonomes personnalisés',
+                'platforms': 'Configuration plateformes de collecte',
+                'cleaning': 'Nettoyage de données',
+                'dashboard': 'Création de tableau de bord',
+                'stats': 'Analyse statistique',
+                'training': 'Formation & Support',
+                'other': 'Autre service'
+            };
+            return services[serviceId] || 'Service inconnu';
+        }
+        
+        // Gestion du formulaire de connexion
+        const loginForm = document.getElementById('loginForm');
+        loginForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            const email = document.getElementById('loginEmail').value;
+            const password = document.getElementById('loginPassword').value;
+            
+            // Vérifier si c'est l'admin (identifiants privés)
+            if (email === 'admin@masudata.cd' && password === 'admin123') {
+                isAdminLoggedIn = true;
+                localStorage.setItem('masudata_admin', 'true');
+                alert('Connexion administrateur réussie !');
+                
+                // Afficher le lien admin
+                document.getElementById('adminLink').style.display = 'block';
+                document.getElementById('mobileAdminLink').style.display = 'block';
+                
+                loginModal.style.display = 'none';
+                loginForm.reset();
+                
+                // Si on est sur la page admin, afficher les soumissions
+                if (document.getElementById('admin').classList.contains('active')) {
+                    showSubmissions();
+                }
+            } else {
+                // Sinon, connexion utilisateur normal
+                currentUser = { email, password };
+                localStorage.setItem('masudata_user', JSON.stringify(currentUser));
+                
+                alert('Connexion réussie ! Bienvenue sur votre espace client.');
+                loginModal.style.display = 'none';
+                loginForm.reset();
+            }
+        });
+        
+        // Gestion du formulaire d'inscription
+        const signupForm = document.getElementById('signupForm');
+        signupForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const password = document.getElementById('signupPassword').value;
+            const confirmPassword = document.getElementById('signupConfirmPassword').value;
+            
+            if (password !== confirmPassword) {
+                alert('Les mots de passe ne correspondent pas.');
+                return;
+            }
+            
+            const userData = {
+                name: document.getElementById('signupName').value,
+                email: document.getElementById('signupEmail').value,
+                phone: document.getElementById('signupPhone').value,
+                password: password
+            };
+            
+            // Sauvegarder l'utilisateur
+            localStorage.setItem('masudata_user', JSON.stringify(userData));
+            currentUser = userData;
+            
+            alert('Inscription réussie ! Vous pouvez maintenant vous connecter.');
+            signupModal.style.display = 'none';
+            signupForm.reset();
+            
+            // Basculer vers la connexion
+            setTimeout(() => {
+                loginModal.style.display = 'flex';
+            }, 500);
+        });
+        
+        // Afficher les soumissions dans l'espace admin
+        function showSubmissions() {
+            const container = document.getElementById('submissionsContainer');
+            const noSubmissions = document.getElementById('noSubmissions');
+            
+            if (serviceSubmissions.length === 0) {
+                container.innerHTML = '';
+                noSubmissions.style.display = 'block';
+                return;
+            }
+            
+            noSubmissions.style.display = 'none';
+            
+            let html = `
+                <h3 style="color: var(--primary); margin-bottom: 20px;">${serviceSubmissions.length} demande(s) de service</h3>
+                <table class="submissions-table">
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Nom</th>
+                            <th>Service</th>
+                            <th>Email</th>
+                            <th>Notifié</th>
+                            <th>Statut</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+            `;
+            
+            // Trier par date (plus récent d'abord)
+            const sortedSubmissions = [...serviceSubmissions].sort((a, b) => b.id - a.id);
+            
+            sortedSubmissions.forEach(submission => {
+                html += `
+                    <tr onclick="showSubmissionDetail(${submission.id})" style="cursor: pointer;">
+                        <td>${submission.date}</td>
+                        <td>${submission.name}</td>
+                        <td>${getServiceName(submission.service)}</td>
+                        <td>${submission.email}</td>
+                        <td>${submission.notified ? '<span style="color: var(--accent);"><i class="fas fa-check"></i></span>' : '<span style="color: #ff6b6b;"><i class="fas fa-times"></i></span>'}</td>
+                        <td><span style="padding: 3px 8px; background-color: ${submission.status === 'Nouvelle' ? '#ffeb3b' : submission.status === 'En cours' ? '#4fc3f7' : '#4caf50'}; color: #000; border-radius: 3px; font-size: 12px;">${submission.status}</span></td>
+                    </tr>
+                `;
+            });
+            
+            html += `
+                    </tbody>
+                </table>
+                <div style="margin-top: 20px; font-size: 14px; color: var(--text-light);">
+                    <p>Cliquez sur une ligne pour voir les détails de la demande.</p>
+                </div>
+            `;
+            
+            container.innerHTML = html;
+        }
+        
+        // Afficher les détails d'une soumission
+        function showSubmissionDetail(id) {
+            const submission = serviceSubmissions.find(s => s.id === id);
+            if (!submission) return;
+            
+            const detailHtml = `
+                <div style="background-color: var(--light); padding: 20px; border-radius: 8px; margin-top: 20px;">
+                    <h4 style="color: var(--primary); margin-bottom: 15px;">Détails de la demande #${id}</h4>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                        <div>
+                            <p><strong>Nom :</strong> ${submission.name}</p>
+                            <p><strong>Email :</strong> ${submission.email}</p>
+                            <p><strong>Téléphone :</strong> ${submission.phone}</p>
+                            <p><strong>Entreprise :</strong> ${submission.company || 'Non spécifié'}</p>
+                        </div>
+                        <div>
+                            <p><strong>Service :</strong> ${getServiceName(submission.service)}</p>
+                            <p><strong>Paiement :</strong> ${submission.payment === 'airtel' ? 'Airtel Money' : 'Crypto'}</p>
+                            <p><strong>Date :</strong> ${submission.date}</p>
+                            <p><strong>Statut :</strong> ${submission.status}</p>
+                            <p><strong>Notifié :</strong> ${submission.notified ? 'Oui' : 'Non'}</p>
+                        </div>
+                    </div>
+                    <div style="margin-top: 15px;">
+                        <p><strong>Message :</strong></p>
+                        <p style="background-color: var(--card-bg); padding: 10px; border-radius: 5px;">${submission.message}</p>
+                    </div>
+                    <div style="margin-top: 20px; display: flex; gap: 10px; flex-wrap: wrap;">
+                        <button class="admin-btn" onclick="updateStatus(${id}, 'En cours')"><i class="fas fa-play"></i> En cours</button>
+                        <button class="admin-btn" onclick="updateStatus(${id}, 'Terminé')"><i class="fas fa-check"></i> Terminé</button>
+                        <button class="admin-btn" onclick="sendEmailToClient(${id})"><i class="fas fa-envelope"></i> Renvoyer email</button>
+                        <button class="admin-btn" onclick="deleteSubmission(${id})"><i class="fas fa-trash"></i> Supprimer</button>
+                    </div>
+                </div>
+            `;
+            
+            const container = document.getElementById('submissionsContainer');
+            const existingDetail = container.querySelector('.submission-detail');
+            if (existingDetail) {
+                existingDetail.remove();
+            }
+            
+            const detailDiv = document.createElement('div');
+            detailDiv.className = 'submission-detail';
+            detailDiv.innerHTML = detailHtml;
+            
+            const table = container.querySelector('.submissions-table');
+            if (table) {
+                table.parentNode.insertBefore(detailDiv, table.nextSibling);
+            }
+        }
+        
+        // Mettre à jour le statut d'une soumission
+        function updateStatus(id, status) {
+            const index = serviceSubmissions.findIndex(s => s.id === id);
+            if (index !== -1) {
+                serviceSubmissions[index].status = status;
+                localStorage.setItem('masudata_submissions', JSON.stringify(serviceSubmissions));
+                showSubmissions();
+                showSubmissionDetail(id);
+                alert(`Statut mis à jour : ${status}`);
+            }
+        }
+        
+        // Envoyer un email à un client
+        function sendEmailToClient(id) {
+            const submission = serviceSubmissions.find(s => s.id === id);
+            if (!submission) return;
+            
+            simulateEmailNotification(submission);
+            alert(`Email de confirmation envoyé à ${submission.email}`);
+            
+            // Mettre à jour l'affichage
+            showSubmissions();
+            showSubmissionDetail(id);
+        }
+        
+        // Envoyer des notifications par email (pour plusieurs clients)
+        function sendEmailNotifications() {
+            const notNotified = serviceSubmissions.filter(s => !s.notified);
+            
+            if (notNotified.length === 0) {
+                alert('Tous les clients ont déjà reçu une notification.');
+                return;
+            }
+            
+            if (confirm(`Envoyer des notifications à ${notNotified.length} client(s) ?`)) {
+                notNotified.forEach(submission => {
+                    simulateEmailNotification(submission);
+                });
+                
+                alert(`${notNotified.length} notification(s) envoyée(s) avec succès.`);
+                showSubmissions();
+            }
+        }
+        
+        // Supprimer une soumission
+        function deleteSubmission(id) {
+            if (confirm('Êtes-vous sûr de vouloir supprimer cette demande ?')) {
+                serviceSubmissions = serviceSubmissions.filter(s => s.id !== id);
+                localStorage.setItem('masudata_submissions', JSON.stringify(serviceSubmissions));
+                showSubmissions();
+                alert('Demande supprimée avec succès.');
+            }
+        }
+        
+        // Exporter les soumissions
+        function exportSubmissions() {
+            if (serviceSubmissions.length === 0) {
+                alert('Aucune donnée à exporter.');
+                return;
+            }
+            
+            // Convertir en CSV
+            const headers = ['Date', 'Nom', 'Email', 'Téléphone', 'Entreprise', 'Service', 'Paiement', 'Statut', 'Message'];
+            const csvRows = [
+                headers.join(','),
+                ...serviceSubmissions.map(s => [
+                    s.date,
+                    `"${s.name}"`,
+                    s.email,
+                    s.phone,
+                    `"${s.company || ''}"`,
+                    `"${getServiceName(s.service)}"`,
+                    s.payment === 'airtel' ? 'Airtel Money' : 'Crypto',
+                    s.status,
+                    `"${s.message.replace(/"/g, '""')}"`
+                ].join(','))
+            ];
+            
+            const csvContent = csvRows.join('\n');
+            const blob = new Blob([csvContent], { type: 'text/csv' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `masudata_soumissions_${new Date().toISOString().slice(0, 10)}.csv`;
+            a.click();
+            URL.revokeObjectURL(url);
+            
+            alert(`${serviceSubmissions.length} soumissions exportées avec succès.`);
+        }
+        
+        // Effacer toutes les soumissions
+        function clearSubmissions() {
+            if (serviceSubmissions.length === 0) {
+                alert('Aucune soumission à effacer.');
+                return;
+            }
+            
+            if (confirm(`Êtes-vous sûr de vouloir effacer toutes les ${serviceSubmissions.length} soumissions ? Cette action est irréversible.`)) {
+                serviceSubmissions = [];
+                localStorage.setItem('masudata_submissions', JSON.stringify(serviceSubmissions));
+                showSubmissions();
+                alert('Toutes les soumissions ont été effacées.');
+            }
+        }
+        
+        // Déconnexion admin
+        function logoutAdmin() {
+            isAdminLoggedIn = false;
+            localStorage.removeItem('masudata_admin');
+            document.getElementById('adminLink').style.display = 'none';
+            document.getElementById('mobileAdminLink').style.display = 'none';
+            switchPage('accueil');
+            alert('Déconnexion réussie.');
+        }
+        
+        // Bouton contact dans la page d'accueil
+        const contactBtn = document.getElementById('contactBtn');
+        contactBtn.addEventListener('click', () => {
+            switchPage('contact');
+        });
+        
+        // Initialiser le site
+        function initSite() {
+            // Vérifier si l'admin est connecté
+            if (isAdminLoggedIn) {
+                document.getElementById('adminLink').style.display = 'block';
+                document.getElementById('mobileAdminLink').style.display = 'block';
+            }
+            
+            // Afficher la notification de bienvenue
+            setTimeout(showWelcomeNotification, 1000);
+            
+            // Initialiser la page d'accueil
+            switchPage('accueil');
+        }
+        
+        // Fermer le menu mobile lors du redimensionnement de la fenêtre
+        window.addEventListener('resize', () => {
+            if (window.innerWidth > 768) {
+                closeMobileMenu();
+            }
+        });
+        
+        // Initialiser le site au chargement
+        window.addEventListener('DOMContentLoaded', initSite);
+    </script>
+</body>
+</html>
